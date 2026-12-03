@@ -10,18 +10,18 @@ a tile's DSM silently.
 
 | outcome | tiles | share |
 |---|---|---|
-| `paired` | 95,888 | 93.63% |
-| `no_raster_dsm` | 1,211 | 1.18% |
-| `no_dsm_dir` | 2,900 | 2.83% |
-| `unpaired` | 172 | 0.17% |
-| `unparseable` | 2,245 | 2.19% |
-| **total** | **102,416** | |
+| `paired` | 100,122 | 93.88% |
+| `no_raster_dsm` | 1,211 | 1.14% |
+| `no_dsm_dir` | 2,900 | 2.72% |
+| `unpaired` | 172 | 0.16% |
+| `unparseable` | 2,245 | 2.11% |
+| **total** | **106,650** | |
 
 ## Paired tiles by naming convention
 
 | convention | tiles | share of paired |
 |---|---|---|
-| `suffix` | 95,768 | 99.87% |
+| `suffix` | 100,002 | 99.88% |
 | `identical` | 117 | 0.12% |
 | `unknown` | 3 | 0.00% |
 
