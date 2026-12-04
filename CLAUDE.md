@@ -888,6 +888,14 @@ rather than propose (no imperative, a polite one included), and leave them every
 
 *37 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
+### Review and thank outside PRs
+
+Edit the default `CONTRIBUTING.md` in `NewGraphEnvironment/.github`. Review outside pull requests
+as ours, asking for `Assisted-by:` if AI helped; thank the author in `NEWS.md` where kept, and as
+`ctb` if substantial.
+
+*4 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+
 ### Credit Claude; a session link only on a cloud PR in a private repo
 
 In our repos, commits end with `Co-Authored-By`, PR bodies with "Generated with Claude Code",
