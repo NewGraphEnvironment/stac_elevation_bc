@@ -500,13 +500,12 @@ mid-flight edit and a real regression look identical in a summary line. **A comm
 ### Spawning is your call, not the user's
 
 Deciding to spawn a subagent is an engineering judgment, the same kind as choosing
-to write a test or run a grep. **Do not ask permission for it.** The user is usually not
-positioned to answer, and under **Always Away** the work stalls until they wake up, for an
-answer that was yours to make.
+to write a test or run a grep. **Do not ask permission for it.** Under **Always Away** the work
+stalls until the user wakes up, for an answer that was yours to make.
 
 This does not soften `karpathy.md` §1's asks — *"if uncertain, ask"*. Those are about
 **what the user wants**: intent, scope, an ambiguous requirement, a tradeoff only they can
-weigh. This is about **how you carry it out**. Ask about intent; decide about mechanism.
+weigh. Ask about intent; decide about mechanism.
 
 #### Standing authorization: the harness bars the Agent tool by default on Opus 5
 
@@ -549,7 +548,7 @@ precondition. If a result must precede the next step, run it synchronously
 
 With nothing of the task left while a review or a long run is in flight, wait or finish without
 asking, and name the free moves (`planning/backlog.md`, `umbrella.sh next`) in the report. A
-waiting session starts none; a move starts in a fresh session.
+waiting session starts none.
 
 *7 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
@@ -816,18 +815,19 @@ session reads the body, not this conversation.
 ### What still interrupts, and where it goes
 
 A decision that permanently shapes stored data — a key, an identifier, a schema
-choice, a deprecation shim versus a hard rename — is the user's, and it goes to the
+choice, a shim or a hard rename — goes to the user at the
 **plan gate**, batched, as two or three concrete options with the recommended one
-first and the consequence stated, including a word or field an upstream contract lacks. Found mid-run, it is still the user's:
-ask it the same way, commit, and continue on the phases that do not depend on it
+first and the consequence stated, including a word or field an upstream contract lacks. Found mid-run, still theirs:
+ask it the same way, commit, and go on with the phases that do not need it
 (`planning.md`, "When Something Keeps Failing": escalating is not stopping).
 
 In plan mode, ask the "this changes what I build" forks together before `ExitPlanMode`.
 **Ask only a real fork** (stored data, a post outside our repos, a machine change bar the first-party install `newgraph.md` allows, a merge, scope
 and priority); do anything else and report it. A question opens with what is happening (what
-started, where, what it does first) and a link to catch up from, then the options.
+started, where, what it does first), a link to catch up from, then the options. A count it
+quotes names what it counts.
 
-*8 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+*9 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
 ### Record the owner's answers; promote a class only on the record
 
@@ -890,11 +890,12 @@ rather than propose (no imperative, a polite one included), and leave them every
 
 ### Review and thank outside PRs
 
-Edit the default `CONTRIBUTING.md` in `NewGraphEnvironment/.github`. Review outside pull requests
-as ours, asking for `Assisted-by:` if AI helped; thank the author in `NEWS.md` where kept, and as
-`ctb` if substantial.
+Default contributor files: `NewGraphEnvironment/.github`. Review an outside PR as ours, by its
+template: first ask, once, when "AI use" is blank or missing, and for `Assisted-by:` where it names
+a tool a commit lacks; then close what the guide says we may, with its reason. Thank in `NEWS.md`
+where kept, `ctb` if we judge it earned.
 
-*4 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+*5 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
 ### Credit Claude; a session link only on a cloud PR in a private repo
 
@@ -2629,7 +2630,7 @@ reconciliation, every time.
 **How to apply:** `gh issue view N --json body -q .body` into a file, revise,
 `gh issue edit N --body-file`. Name what changed and why when the correction is
 load-bearing — the goal is a body that reads correctly top to bottom, not an
-erasure of history. Comments are for genuine commentary: a merge notice, a
+erasure of history (a public scrub names neither, below). Comments are for genuine commentary: a merge notice, a
 cross-repo pointer, a question. Applies to PR bodies too. Commit messages are
 immutable history and are never rewritten this way.
 
@@ -2698,6 +2699,13 @@ organisation, and it names internal work as it does so.
 - **One exception: the R&D tracking cross-reference.** `/gh-pr-push` writes it into PR
   bodies, resolved from the tracking issues' titles. It stays: it is deliberate claim
   tagging, and the only private pointer this rule allows.
+- **Say what is built and where it goes, never why work is kept private or when it opens:**
+  licence questions about others' data, those reasons and plans to open it stay in private records.
+- **Name the work, not a campaign** ("habitat map", not "publish").
+- **Write about another project's work as its maintainer would read it:** what we do with it,
+  never a review of their licence or choices.
+- **A scrub's public trace is neutral:** its commit, PR, issue, NEWS and `planning/` describe
+  the change ("tighten descriptions"), never what was removed or why.
 - **A scrub covers the surfaces you were editing; re-grep the others before merging.** The
   issue body is drafted at plan time and the code later, so scrubbing the tree and the PR
   body leaves the body untouched. `/gh-pr-merge` step 3b is the moment to grep it, then
@@ -2721,7 +2729,7 @@ This is the public-repo half of the rule that keeps project and client identifie
 public text. Both apply wherever the destination is public, whichever repo the session is
 running in.
 
-*22 lines of evidence for this rule are in `conventions/feature-workflow.md`.*
+*29 lines of evidence for this rule are in `conventions/feature-workflow.md`.*
 
 
 # LLM Behavioral Guidelines
