@@ -1,1 +1,3 @@
 ^\.claude$
+^\.pre-commit-config\.yaml$
+^\.gitleaks\.toml$

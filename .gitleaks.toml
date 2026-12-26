@@ -1,0 +1,71 @@
+# gitleaks rules: the standard set, plus a database password typed into a command, a setting, a
+# connection string, a call or an address.
+#
+# The names: PGPASSWORD, and PG, FWAPG, POSTGRES, DB or DATABASE before PASS, PASSWD or PASSWORD, with
+# anything after an underscore; and "password", with anything before an underscore, dot or dash.
+# A value counts when it has a digit or a symbol in it and is 4 characters or more (3 in an address).
+# Letters, dots, underscores and spaces alone do not count, nor the usual tutorial values, nor what
+# reads as a lookup: a function call, a variable, an environment read. A bare variable with a digit in
+# its name does. A value without quotes is read to the first space, quote, bracket, comma, semicolon,
+# "$" or "&"; after a plain `password:` it must be the rest of its line.
+# This is a backstop, not a proof: a password can be written in ways these rules do not see.
+#
+# A line that is harmless is let through by ending it with the comment: gitleaks:allow
+# One in a file that takes no comment (JSON, CSV) goes in .gitleaksignore instead.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "pg-password-env-value"
+description = "A database password in a variable"
+regex = '''(?i)(?:\b|_)(?:(?:FWA)?PG|POSTGRES|DB|DATABASE)_?PASS(?:WORD|WD)?(?:_[A-Z0-9_]+)?(?:\\?["'`]?\]{0,2}[ \t]*(?:(?:<?<-|=>|[:?]?=|:)[ \t]*|:[ \t]*[A-Za-z][\w.\[\]| ]{0,40}=[ \t]*)(?:\\"((?:[^"\\\r\n]|\\[^"\r\n]){4,})\\"|"([^"\r\n]{4,})"|'([^'\r\n]{4,})')|\\?["'][ \t]*,[ \t]*(?:unset[ \t]*=[ \t]*)?(?:\\"((?:[^"\\\r\n]|\\[^"\r\n]){4,})\\"|"([^"\r\n]{4,})"|'([^'\r\n]{4,})')|\\?["'`]?\]{0,2}[ \t]*(?:<?<-|=>|[:?]?=|:)[ \t]*([^\s"'`$<{(),;&\[\]]{4,})(?:[\s"'`),;&$\]]|$))'''
+keywords = ["pgpass", "pg_pass", "postgrespass", "postgres_pass", "dbpass", "db_pass", "databasepass", "database_pass"]
+[[rules.allowlists]]
+description = "a lookup, letters alone, or a tutorial value"
+regexTarget = "secret"
+regexes = [
+  '''(?i)^(sys\.getenv|os\.(environ|getenv)|getenv|secrets\.|op://|/run/secrets/|null$|none$|true$|false$|function$|redacted|xxx+$|\*+$|your[_ -])''',
+  '''^[-+?=]?[A-Za-z_. ]+[}\\]*$''',
+  '''(?i)^(postgres(ql)?|password|passwd|pass|docker|admin|secret|changeme|example|test|user|root|mypass(word)?)$''',
+  '''^\\*["']?\\*\$\w+["']?$''',
+  '''^([-+?=]\w*\}:)?\\*\$?\$\{\w+(:?\?[^{}]*|:?[-+=]([A-Za-z_. ]*|\$\{?\w+\}?))?\}$''',
+  '''^(\$\(.*\)|\$?\{\{.*\}\}|\{[^{}]*\}|<[^<>]*>|%\(\w+\)s|%[sdq](\\n)*|:\w+)$''',
+  '''^(["']\s*[,+.|]|[,+)]?\s)|`[),;:.]*\s''',
+]
+
+[[rules]]
+id = "pg-password-connstr-value"
+description = "A password in a connection string, a call or a statement"
+regex = '''(?im)(?:\b|_)password(?:\\?["'`]?\]{0,2}[ \t]*(?:(?:<?<-|=>|[:?]?=|:)[ \t]*|:[ \t]*[A-Za-z][\w.\[\]| ]{0,40}=[ \t]*)(?:\\"((?:[^"\\\r\n]|\\[^"\r\n]){4,})\\"|"([^"\r\n]{4,})"|'([^'\r\n]{4,})')|[ \t]+'([^'\r\n]{4,})'|[ \t]*[:?]?=[ \t]*([^\s"'`$<{(),;&\[\]]{4,})(?:[\s"'`),;&$\]]|$)|["']?[ \t]*:[ \t]+([^\s"'`$<{(),;&\[\]]{4,})[ \t]*(?:#.*)?\r?$)'''
+keywords = ["password"]
+[[rules.allowlists]]
+description = "a lookup, letters alone, or a tutorial value"
+regexTarget = "secret"
+regexes = [
+  '''(?i)^(sys\.getenv|os\.(environ|getenv)|getenv|secrets\.|op://|/run/secrets/|null$|none$|true$|false$|function$|redacted|xxx+$|\*+$|your[_ -])''',
+  '''^[-+?=]?[A-Za-z_. ]+[}\\]*$''',
+  '''(?i)^(postgres(ql)?|password|passwd|pass|docker|admin|secret|changeme|example|test|user|root|mypass(word)?)$''',
+  '''^\\*["']?\\*\$\w+["']?$''',
+  '''^([-+?=]\w*\}:)?\\*\$?\$\{\w+(:?\?[^{}]*|:?[-+=]([A-Za-z_. ]*|\$\{?\w+\}?))?\}$''',
+  '''^(\$\(.*\)|\$?\{\{.*\}\}|\{[^{}]*\}|<[^<>]*>|%\(\w+\)s|%[sdq](\\n)*|:\w+)$''',
+  '''^(["']\s*[,+.|]|[,+)]?\s)|`[),;:.]*\s''',
+]
+
+[[rules]]
+id = "pg-password-url-value"
+description = "A password in a Postgres address"
+regex = '''(?i)\bpost(?:gres(?:ql)?|gis)(?:\+\w+)?://[^\s:/@"']*:([^\s@"']{3,})@'''
+keywords = ["postgres", "postgis"]
+[[rules.allowlists]]
+description = "a lookup, letters alone, or a tutorial value"
+regexTarget = "secret"
+regexes = [
+  '''(?i)^(sys\.getenv|os\.(environ|getenv)|getenv|secrets\.|op://|/run/secrets/|null$|none$|true$|false$|function$|redacted|xxx+$|\*+$|your[_ -])''',
+  '''^[-+?=]?[A-Za-z_. ]+[}\\]*$''',
+  '''(?i)^(postgres(ql)?|password|passwd|pass|docker|admin|secret|changeme|example|test|user|root|mypass(word)?)$''',
+  '''^\\*["']?\\*\$\w+["']?$''',
+  '''^([-+?=]\w*\}:)?\\*\$?\$\{\w+(:?\?[^{}]*|:?[-+=]([A-Za-z_. ]*|\$\{?\w+\}?))?\}$''',
+  '''^(\$\(.*\)|\$?\{\{.*\}\}|\{[^{}]*\}|<[^<>]*>|%\(\w+\)s|%[sdq](\\n)*|:\w+)$''',
+  '''^(["']\s*[,+.|]|[,+)]?\s)|`[),;:.]*\s''',
+]
