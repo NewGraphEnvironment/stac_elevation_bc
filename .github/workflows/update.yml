@@ -84,19 +84,19 @@ jobs:
     timeout-minutes: 330
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           use-public-rspm: true
 
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           extra-packages: any::sessioninfo
 
       # Pinned, as the lock is: with --locked a newer uv that wanted to rewrite
       # uv.lock would fail the monthly install. Bump it with a relock.
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
         with:
           version: "0.11.11"
 
@@ -141,7 +141,7 @@ jobs:
       # output-env-credentials: false -- the role is still assumed, but nothing
       # is exported. A later AWS step without its own re-assume then fails on
       # every run, rather than working for an hour and failing only on long ones.
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
           role-to-assume: arn:aws:iam::414155577829:role/role_gha_stac_dem_bc
           aws-region: us-west-2
@@ -535,7 +535,7 @@ jobs:
       # sync at 03:50 and hit ExpiredToken at 04:01, with 91,772 of 102,460
       # items uploaded and collection.json never written (#60). Same `if:` as
       # the sync, so it runs exactly when the sync does.
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         if: >-
           (steps.publish.outputs.count != '0' && steps.publish.outputs.count != '')
           || steps.collpatch.outputs.changed == 'true'
@@ -565,7 +565,7 @@ jobs:
       # for. Both steps are always(), so the order is the only control.
       - name: Upload run logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: run-logs
           overwrite: true   # re-runs of failed jobs otherwise 409 on the existing artifact

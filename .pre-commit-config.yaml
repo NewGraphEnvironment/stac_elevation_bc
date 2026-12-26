@@ -1,0 +1,9 @@
+# Checks run before each commit. gitleaks stops one that holds a key, a token or a password.
+# Install once per clone: pre-commit install --allow-missing-config
+# Update the version: pre-commit autoupdate --freeze
+
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
