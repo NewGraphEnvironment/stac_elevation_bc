@@ -27,7 +27,7 @@ What was learned:
 The live check against images.a11s.one ran with the committed config:
 - `stacs verify`: IN SYNC, 102,460/102,460, 0 missing, 0 orphaned, 0 changed,
   collection `same`, in 16m29s.
-- `stacs register --mode drift`: probed the API and ssh to `root@geopro`, then found
+- `stacs register --mode drift`: probed the API and ssh to `<user>@<host>`, then found
   nothing to register, in 16m37s.
 
 Both are within the 12–26 min the old scripts took on 2026-09-29, so switching tools did

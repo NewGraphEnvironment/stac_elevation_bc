@@ -63,7 +63,7 @@ What exploration found that shapes the phases:
 - `stacs.toml` spells `collection_id`, `bucket_url`, `require`, `forbid` as literals. That is
   a second definition of values `test_asset_key.py` / `test_collection_identity.py` exist to
   keep single — so a test must pin the toml to the modules.
-- Transport values today (`item_register.sh`): `root@geopro`, db `stac`, env
+- Transport values today (`item_register.sh`): `<user>@<host>`, db `stac`, env
   `/opt/geoserv/.env`, workdir `/opt/geoserv/scripts`, PATH `/root/.local/bin`,
   `localhost:5432`, user `stac`, `POSTGRES_PASSWORD`, `uv run pypgstac`.
 - stacs needs Python ≥3.11. CI already uses 3.12 (`uv pip install` into `.venv`); local
@@ -102,7 +102,7 @@ parsing both). Logs: `logs/20261006_14*_stacs_*_49.log` (gitignored).
 | `stacs register --config stacs.toml --mode drift` (no `--dryrun`) | `to register: 0` / `nothing to register -- already in sync`, exit 0 | 16m37s |
 
 The drift ran `_api_probe` and the ssh `probe` (`writes = mode != "verify"`), both silent on
-success, so the API and `root@geopro` over BatchMode ssh are confirmed reachable with this
+success, so the API and `<user>@<host>` over BatchMode ssh are confirmed reachable with this
 config. **Not exercised:** the remote load script (`env_file`, `workdir`, `path_prepend`,
 PG* environment, `uv run pypgstac`, the `STACS_LOADED` confirmation). That runs only when
 there is something to write; the first month with changes is its first live use, and a

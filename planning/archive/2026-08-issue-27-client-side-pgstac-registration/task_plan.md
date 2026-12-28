@@ -80,7 +80,7 @@ re-registering the *same* id stops being an outage. #34 is made tidier by this
 - [x] `collection_register.sh` first (B1 — the FK ordering)
 - [x] `item_register.sh` reads item paths on stdin, never argv (102k filenames is
       ~6 MB against a ~2 MB ARG_MAX)
-- [x] `HOST="${STAC_HOST:-root@geopro}"`, `DB="${STAC_DB:-stac}"`; header records
+- [x] `HOST="${STAC_HOST:-<user>@<host>}"`, `DB="${STAC_DB:-stac}"`; header records
       the reserved IP `146.190.12.8` as fallback (geopro is untagged on the
       tailnet, so it carries a 180-day key expiry — an internal issue)
 - [x] Remote `mktemp` + remote trap; the reference uses a fixed path whose `rm` is
