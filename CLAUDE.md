@@ -1086,6 +1086,9 @@ Read a `cancelled` run's annotations before calling it superseded: its job ids f
 ## R workflows live in NewGraphEnvironment/flows
 Change a runner, timeout or step in flows, fast-forward `v1`, then re-run all jobs, since re-run failed reuses the old copy; a workflow marked at its top as its own is changed in its repo.
 
+## A workflow names an action by its commit
+Write `owner/action@<commit> # vX.Y.Z`, a version at least 7 days old; calls to our own `flows` workflows stay on `@v1`.
+
 ## A hung setup step holds the concurrency group for six hours
 A run `in_progress` long past its usual duration, a newer run `pending` behind, no step moving (`gh run view <id> --json jobs`) and no package compiling (`ℹ Building <pkg>`) is a hang: `gh run cancel <id>`; the lasting fix is `timeout-minutes:`.
 
@@ -1310,7 +1313,7 @@ A `warning =` handler is not a filter: it replaces the whole expression.
 `expect_equal(x, 12.529, tolerance = 2e-2)` accepts anything within **two percent**.
 
 ### `cli` reads `{.name}` as a STYLE, not a variable, and a fold can swallow an interpolation
-Three ways a `cli` message misleads: two lose a value, one runs code.
+A `cli` message can lose a value or run code.
 
 ### `[[` on a named ATOMIC vector with an absent key is an error, not `NULL`
 A list returns `NULL` for a missing `[[` key.
@@ -2507,6 +2510,9 @@ Place each site by the river it joins and the nearest town with a compass direct
 
 ### Write each article to stand alone
 Describe each method, bar and comparison on its own terms, never by a sibling article, and carry the sentence the reader needs rather than the sibling's figure or paragraph.
+
+### Organize several articles as hubs and spokes
+When a package has more than one article, answer each question briefly in a hub, link it to the spoke with the full story, and link the spoke back.
 
 ### A number says what it is of, in the sentence that carries it
 Write a difference of two shares in percentage points, and a transformed value as what it means.
