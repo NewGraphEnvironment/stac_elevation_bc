@@ -23,13 +23,18 @@
 #   scripts/collection_unregister.sh --yes <collection-id>    # deletes
 #
 # Env:
-#   STAC_HOST  ssh target (default: root@geopro)
-#   STAC_DB    pgstac database (default: stac)
+#   STACS_HOST  ssh target of the STAC host, the variable stacs reads. No default
+#   STAC_HOST   the same, for one run: it wins over STACS_HOST
+#   STAC_DB     pgstac database (default: stac)
 
 set -euo pipefail
 
-HOST="${STAC_HOST:-root@geopro}"
+HOST="${STAC_HOST:-${STACS_HOST:-}}"
 DB="${STAC_DB:-stac}"
+[ -n "$HOST" ] || {
+  echo "ERROR: no STAC host: set STACS_HOST (or STAC_HOST) to its ssh target, <user>@<host>" >&2
+  exit 1
+}
 
 CONFIRM=0
 if [ "${1:-}" = "--yes" ]; then

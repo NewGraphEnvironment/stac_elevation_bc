@@ -20,15 +20,8 @@ require = "dem"
 forbid = ["image"]
 
 [transport]
-# MagicDNS name of the STAC host, over the tailnet. Root-only by design: cloud-init
-# provisions no user account, so <user>@geopro is "Permission denied (publickey)" and
-# that is not a fault. The node is untagged, so its tailnet key expires
-# after 180 days; it has dropped off once and come back on a different IP.
-# If the tailnet is the suspect, the DigitalOcean reserved IP is the same machine:
-#   stacs register --config stacs.toml --host root@146.190.12.8 --mode drift
-# None of this is secret -- images.a11s.one resolves to that address in public DNS.
-# What is not public is access, which is the ssh key.
-host = "root@geopro"
+# How stacs writes, over ssh to the STAC host. The host is not named here: stacs reads its ssh
+# target from STACS_HOST, which each machine that registers sets once.
 db = "stac"
 env_file = "/opt/geoserv/.env"
 workdir = "/opt/geoserv/scripts"

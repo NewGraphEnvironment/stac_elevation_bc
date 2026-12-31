@@ -226,7 +226,7 @@ The bottleneck is network: each GeoTIFF must be partially read over HTTP to extr
 
 ## After the Pipeline
 
-Once the catalog is on S3, register it in pgstac to make it searchable. Registration and verification are the [`stacs`](https://github.com/NewGraphEnvironment/stacs) package (#49), pinned by tag in `pyproject.toml` and locked in `uv.lock`, which the workflow installs from, and this catalogue declares itself to it in [`stacs.toml`](../stacs.toml) at the repo root. One command from any machine with tailnet SSH to the STAC host:
+Once the catalog is on S3, register it in pgstac to make it searchable. Registration and verification are the [`stacs`](https://github.com/NewGraphEnvironment/stacs) package (#49), pinned by tag in `pyproject.toml` and locked in `uv.lock`, which the workflow installs from, and this catalogue declares itself to it in [`stacs.toml`](../stacs.toml) at the repo root. One command from any machine with SSH to the STAC host, whose ssh target (`<user>@<host>`) it keeps in the environment variable `STACS_HOST`:
 
 ```bash
 .venv/bin/stacs verify   --config stacs.toml --out-dir verify_report/   # is the API behind S3, or serving stale bodies? changes nothing
@@ -249,9 +249,9 @@ stacs refuses the whole run, before writing, if any id has no item link in the p
 
 | file | does |
 |---|---|
-| `stacs.toml` | this catalogue for stacs: API, collection id, bucket, the asset rules, and how to reach the host. No setting is a secret — the password is *named* (`password_env`) and stays on the host. Every value is pinned to its module by `tests/test_stacs_config.py` |
+| `stacs.toml` | this catalogue for stacs: API, collection id, bucket, the asset rules, and how to write on the host, which `STACS_HOST` names. No setting is a secret — the password is *named* (`password_env`) and stays on the host. Every value is pinned to its module by `tests/test_stacs_config.py` |
 | `register_manifest.py` | `ids-from-urls`: source GeoTIFF URLs → item ids, for `--mode ids`. The only registration helper that knows where items come from |
-| `collection_unregister.sh` | the only destructive script here; for #34's cutover. stacs is upsert-only, so this stays |
+| `collection_unregister.sh` | the only destructive script here; for #34's cutover. stacs drops no collection, so this stays. Takes the host from `STACS_HOST`, or `STAC_HOST` for one run |
 
 Measured 2026-09-29 against the live catalogue of 102,460 items, with the scripts stacs replaced (`stacs verify` reads the same way): a full verify takes **12–26 min**, because it reads every body. Paging all registered bodies from the API is a steady ~5.5 min (11 requests of 10,000, ~18 MB each). Fetching every published body from S3 is the variable part, between ~6 and ~20 min across four full runs the same day. stac-airphoto-bc's 10,100 items verify in 2m26s. The database load itself is seconds even at full scale.
 
