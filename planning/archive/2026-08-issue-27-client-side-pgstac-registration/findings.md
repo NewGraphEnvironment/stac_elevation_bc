@@ -5,7 +5,7 @@
 `geopro` is the STAC host. Tailnet `100.94.58.22`, eth0 `146.190.168.112`, and the
 DigitalOcean **reserved** IP `146.190.12.8` — which is what `images.a11s.one`
 resolves to. Two addresses, one machine; the reference implementation's hardcoded
-`root@146.190.12.8` is therefore correct-but-brittle, not wrong.
+`<user>@<host>` is therefore correct-but-brittle, not wrong.
 
 Containers: `geoserv-stac` (8000), `geoserv-stac-ortho` (8002), `geoserv-db`
 (pgstac v0.9.8), `geoserv-titiler`, `geoserv-caddy`. Caddy maps

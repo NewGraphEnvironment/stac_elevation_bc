@@ -23,7 +23,7 @@ Scope: `.github/workflows/update.yml`, `environment.yml`, `stacs.toml`,
   (`stac-elevation-bc`), `bucket_url` = `stac_utils.PATH_S3_STAC`, `require` = `ASSET_DEM`,
   `forbid` = keys of `item_migrate.ASSET_RENAMES`; `api` = `register_manifest.API_DEFAULT` /
   `catalogue_register.sh` default. `[transport]` matches HEAD's `item_register.sh` remote
-  script and `catalogue_register.sh` defaults exactly (host `root@geopro`, db `stac`,
+  script and `catalogue_register.sh` defaults exactly (host `<user>@<host>`, db `stac`,
   `. /opt/geoserv/.env`, `PATH=/root/.local/bin`, `PGHOST=localhost PGPORT=5432 PGUSER=stac`,
   `PGPASSWORD="$POSTGRES_PASSWORD"`, `cd /opt/geoserv/scripts`, `uv run pypgstac`).
   `pg_port` is an int, which `Transport.check()` requires (`type(...) is int`).

@@ -44,7 +44,7 @@ not text.
   the ones reported as naming another collection.
 
 - **[severity: fragile, low]** tests/test_stacs_config.py:107-108 — substring presence of
-  `HOST="${STAC_HOST:-root@geopro}"` does not mean that line is in effect. A later
+  `HOST="${STAC_HOST:-<user>@<host>}"` does not mean that line is in effect. A later
   `HOST="root@old"` line in `collection_unregister.sh` leaves the test green
   (`sh_host_reassigned_after`). This is low risk because the script is short and has one
   assignment today. Noted because the test's docstring claims "a host move would leave the
