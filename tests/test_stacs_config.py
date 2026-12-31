@@ -17,6 +17,7 @@ import importlib.metadata
 import json
 import os
 import re
+import subprocess
 import sys
 import tomllib
 from urllib.parse import parse_qs, urlsplit
@@ -37,7 +38,7 @@ from stacs.cli import ConfigError, main as stacs_main, read_config  # noqa: E402
 from stacs.queryables import parse_queryables  # noqa: E402
 
 CONFIG = os.path.join(ROOT, "stacs.toml")
-STACS_VERSION = "0.6.0"
+STACS_VERSION = "0.8.0"
 DEM = "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082f/2022/dem/bc_082f005_xli1m_utm11_2022.tif"
 
 
@@ -116,17 +117,58 @@ def test_the_password_is_named_never_given(cfg, tmp_path):
         read_config(leaky)
 
 
-def test_the_unregister_script_targets_the_same_host_and_db(cfg):
-    """collection_unregister.sh is the one host-side script stacs does not replace
-    (stacs is upsert-only), so it keeps its own defaults -- pinned here, or a host
-    move would leave the delete path pointing at the old machine."""
-    with open(os.path.join(ROOT, "scripts", "collection_unregister.sh")) as fh:
+UNREGISTER = os.path.join(ROOT, "scripts", "collection_unregister.sh")
+
+
+def test_the_unregister_script_targets_the_same_db_and_names_no_host(cfg):
+    """collection_unregister.sh deletes a whole collection, which stacs does not, so it
+    reaches the host itself. The database is pinned to the config's. Neither file names
+    a host: both read STACS_HOST, and STAC_HOST points this script elsewhere for one run."""
+    assert "host" not in cfg["transport"]
+    with open(UNREGISTER) as fh:
         lines = [ln.strip() for ln in fh]
     # Every assignment, so a later `HOST=...` cannot override the pinned one unseen.
     assert [ln for ln in lines if ln.startswith("HOST=")] == \
-        [f'HOST="${{STAC_HOST:-{cfg["transport"]["host"]}}}"']
+        ['HOST="${STAC_HOST:-${STACS_HOST:-}}"']
     assert [ln for ln in lines if ln.startswith("DB=")] == \
         [f'DB="${{STAC_DB:-{cfg["transport"]["db"]}}}"']
+
+
+def _unregister(tmp_path, **hosts):
+    """The script in report mode, with an `ssh` that records its target and answers 0
+    rows; returns (result, targets), one target a call, "" for a call with an empty one.
+    Only the hosts given are in its environment."""
+    log = tmp_path / "ssh.log"
+    stub = tmp_path / "bin"
+    stub.mkdir()
+    (stub / "ssh").write_text(
+        '#!/bin/bash\nwhile [ "$1" = -o ]; do shift 2; done\n'
+        f'echo "$1" >> "{log}"\necho 0\n')
+    (stub / "ssh").chmod(0o755)
+    env = {"PATH": f"{stub}:/usr/bin:/bin", **hosts}
+    r = subprocess.run(["bash", UNREGISTER, "some-collection"], env=env,
+                       capture_output=True, text=True, timeout=30)
+    return r, log.read_text().splitlines() if log.exists() else []
+
+
+@pytest.mark.parametrize("hosts", [{}, {"STACS_HOST": "", "STAC_HOST": ""}])
+def test_the_unregister_script_stops_with_no_host_and_never_calls_ssh(tmp_path, hosts):
+    r, targets = _unregister(tmp_path, **hosts)
+    assert r.returncode != 0
+    assert "STACS_HOST" in r.stderr
+    assert targets == []
+
+
+def test_the_unregister_script_uses_the_saved_host_unless_one_is_given(tmp_path):
+    saved, given = "saved@h.example.invalid", "given@h.example.invalid"
+    for name, hosts, want in [("saved", {"STACS_HOST": saved}, saved),
+                              ("both", {"STACS_HOST": saved, "STAC_HOST": given}, given)]:
+        d = tmp_path / name
+        d.mkdir()
+        r, targets = _unregister(d, **hosts)
+        assert r.returncode == 0, r.stderr
+        assert "nothing to do" in r.stdout
+        assert targets and set(targets) == {want}
 
 
 # =============================================================================

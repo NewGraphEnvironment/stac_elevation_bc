@@ -1502,7 +1502,7 @@ requires-dist = [
     { name = "rio-cogeo" },
     { name = "rio-stac", specifier = ">=0.11.0" },
     { name = "shapely" },
-    { name = "stacs", git = "https://github.com/NewGraphEnvironment/stacs?tag=v0.6.0" },
+    { name = "stacs", git = "https://github.com/NewGraphEnvironment/stacs?tag=v0.8.0" },
     { name = "tqdm" },
 ]
 
@@ -1514,8 +1514,8 @@ dev = [
 
 [[package]]
 name = "stacs"
-version = "0.6.0"
-source = { git = "https://github.com/NewGraphEnvironment/stacs?tag=v0.6.0#138f77e98de3141530118261ec48fa9cdc885eb9" }
+version = "0.8.0"
+source = { git = "https://github.com/NewGraphEnvironment/stacs?tag=v0.8.0#473554908d7b690a37ccc7d94a9aedb564d77953" }
 dependencies = [
     { name = "jsonschema" },
     { name = "pystac", extra = ["validation"] },

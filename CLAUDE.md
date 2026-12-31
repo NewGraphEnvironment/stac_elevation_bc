@@ -245,14 +245,13 @@ that are not what you would guess. Cost 2026-08-29: a wrong access detail was re
 "no access to the host", and a capability gap was reported to the user that did not
 exist. The runbook was available the whole time.
 
-**The host address is in this repo deliberately, and that is a change from the
-previous rule here.** What is secret is *access* — the SSH key — not the address.
-`images.a11s.one` resolves to the same machine in public DNS, and `stac_uav_bc`
-has shipped it publicly for months. So the scripts default to the host named in
-`stacs.toml`, with a documented fallback address. Key material,
-fingerprints and passwords stay out, as before; `POSTGRES_PASSWORD` is sourced on
-the host and never leaves it, and is passed to pypgstac through the PG*
-environment rather than argv so it does not surface in `ps aux`.
+**The host is a variable to set, `STACS_HOST`; no setting or script here names it.** It is
+the STAC host's ssh target, `<user>@<host>`, set once on each machine that registers. `stacs`
+reads it, and so does `scripts/collection_unregister.sh`, where `STAC_HOST` wins over it for one
+run. With neither set, both stop with a message that names the variable. CI needs no host: it
+runs only the checks that do not reach one. Key material, fingerprints and passwords stay out
+too; `POSTGRES_PASSWORD` is sourced on the host and never leaves it, and is passed to pypgstac
+through the PG* environment rather than argv so it does not surface in `ps aux`.
 
 Hazards in the registration path:
 - **Never delete-then-load.** `pgstac.items.collection` is
@@ -397,7 +396,7 @@ WHY: Reprocessing same URLs (e.g., after failures, testing) would create duplica
 - Features: versioning, lifecycle policies, CORS, public access controls
 - Reproducible, version-controlled server setups (future)
 
-**Note:** The monthly update runs on GitHub-hosted runners (no VM). S3 buckets, the OIDC role and the pgstac host are provisioned in the infrastructure repo; the host is the one `stacs.toml` names.
+**Note:** The monthly update runs on GitHub-hosted runners (no VM). S3 buckets, the OIDC role and the pgstac host are provisioned in the infrastructure repo; the host is the one `STACS_HOST` names.
 
 **The OIDC trust names this repo's immutable subject, not its name.** The rename (#40) switched the repo to GitHub's immutable subject format, so `role_gha_stac_dem_bc` trusts `repo:NewGraphEnvironment@46538103/stac_elevation_bc@1022379308:ref:refs/heads/main` (rtj's `sub_claim_prefix`). Before any further rename, read `gh api repos/NewGraphEnvironment/stac_elevation_bc/actions/oidc/customization/sub` and plan the trust change with it; changing only the repo string locked CI out on 2026-10-17 until the prefix was set.
 
