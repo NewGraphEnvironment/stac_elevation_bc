@@ -876,7 +876,7 @@ fenced block, ready to paste. Never prefix it with `!`: here it does not run, or
   dropped flag shows before anything is written.
 - **Several commands go on one line.** A multi-line paste can run only its first line, with no
   error: join them with `&&` or a `for` loop over the list, still short enough not to wrap;
-  past that, hand one per turn.
+  past that, or for a hidden value, hand one per turn.
 
 **A file under `~/Downloads` may be unreadable by the agent process.** Probe with
 `ls ~/Downloads >/dev/null 2>&1 && echo readable || echo blocked`; Desktop and Documents are
@@ -1153,7 +1153,7 @@ Skip names that start with a dot when you list inputs with `pathlib.Path.glob()`
 # Code Check — R
 Traps in R: the language and base/utils behaviour, package internals (`R CMD build`, `.Rbuildignore`, roxygen, lintr, `data-raw/`, testthat, pak), and the DBI/duckdb/arrow data layer.
 
-*Index only: each rule's heading and first sentence. 51 rules no review has applied are left out; `/code-check` still lists them. The full text is soul's `conventions/code-check-r.md`; read it before writing or reviewing code in its area. `/code-check` loads it in full.*
+*Index only: each rule's heading and first sentence. 52 rules no review has applied are left out; `/code-check` still lists them. The full text is soul's `conventions/code-check-r.md`; read it before writing or reviewing code in its area. `/code-check` loads it in full.*
 
 ### Read-back shape must match write-back shape
 A script that reads a file and writes it **back to the same path** is idempotent only if the reader accepts what the writer produces.
@@ -1223,6 +1223,9 @@ Set whole named fields, `x[names(val)] <- val`, with every element of `val` name
 
 ### A database driver's value is not a base R type — and it fails twice
 A column fetched through DBI does not arrive as the base type its SQL type suggests.
+
+### RPostgres can commit nothing and still return TRUE
+Run optional queries under a savepoint.
 
 ### A value compared as `::text` in SQL has PostgreSQL's spelling, not R's
 Write native types from R and cast once in SQL.
