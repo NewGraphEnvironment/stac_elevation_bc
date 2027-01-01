@@ -7,8 +7,8 @@
 # registration is upsert-only precisely so that no ordinary operation can empty
 # the API.
 #
-# Deletion has no pypgstac verb, so it goes through pgstac SQL. rtj's
-# stac_unregister.sh is NOT the tool: it drives the API's transaction routes,
+# Deletion has no pypgstac verb, so it goes through pgstac SQL. The
+# server's own unregister script is NOT the tool: it drives the API's transaction routes,
 # which are switched off, so it returns 405 and always has.
 #
 # WHAT THIS COSTS IF YOU GET IT WRONG. pgstac.items.collection is

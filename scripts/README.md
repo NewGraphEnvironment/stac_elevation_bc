@@ -201,7 +201,7 @@ The bottleneck is network: each GeoTIFF must be partially read over HTTP to extr
 
 ## Automation
 
-`.github/workflows/update.yml` runs the incremental pipeline monthly (3rd of the month, 09:23 UTC) on a GitHub-hosted runner, and can be run on demand from the Actions tab (`workflow_dispatch`). It authenticates to AWS via OIDC (`role_gha_stac_dem_bc`, provisioned in the rtj infrastructure repo — no stored keys) and:
+`.github/workflows/update.yml` runs the incremental pipeline monthly (3rd of the month, 09:23 UTC) on a GitHub-hosted runner, and can be run on demand from the Actions tab (`workflow_dispatch`). It authenticates to AWS via OIDC (`role_gha_stac_dem_bc`, provisioned outside this repo — no stored keys) and:
 
 1. Detects changes against the committed `data/urls_list.txt` cache (exit 0 = no changes → clean early exit; 1 = changes; 2 = error)
 2. Builds and validates STAC items for new URLs only, in a runner workspace (`STAC_OUTPUT_DIR`) seeded with the live `collection.json` from S3
@@ -245,7 +245,7 @@ To register a known subset, turn source URLs into ids here, where the URL-to-id 
 
 stacs refuses the whole run, before writing, if any id has no item link in the published `collection.json`. `urls_new.txt` also lists sources that `item_create` skipped as unreadable, so in a month with any shortfall use `--mode drift`, which needs no list.
 
-**Everything here upserts and nothing deletes.** `pypgstac load --method upsert` updates rows in place, so there is no window in which the API serves less than it did before. The older path — rtj's `stac_register-pypgstac.sh` — DELETEs the collection and then reloads it, and on 2026-08-29 it failed in between and left `images.a11s.one` serving **zero items** until it was repaired by hand. `pgstac.items.collection` is `ON DELETE CASCADE`, so dropping the collection row takes every item with it. That same cascade is why stacs registers the collection *before* its items, which is the inverse of the S3 sync order in `s3_sync-ci.sh` — both are right for their transport.
+**Everything here upserts and nothing deletes.** `pypgstac load --method upsert` updates rows in place, so there is no window in which the API serves less than it did before. The older path — a reload script managed outside this repo — DELETEs the collection and then reloads it, and on 2026-08-29 it failed in between and left `images.a11s.one` serving **zero items** until it was repaired by hand. `pgstac.items.collection` is `ON DELETE CASCADE`, so dropping the collection row takes every item with it. That same cascade is why stacs registers the collection *before* its items, which is the inverse of the S3 sync order in `s3_sync-ci.sh` — both are right for their transport.
 
 | file | does |
 |---|---|

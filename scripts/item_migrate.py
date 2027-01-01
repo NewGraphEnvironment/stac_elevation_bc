@@ -17,7 +17,7 @@ WHAT IT DOES NOT TOUCH, and why each is load-bearing:
                    product directory on the BC objectstore. Any substitution
                    over the href text would corrupt them.
   links[collection] Points at the S3 BUCKET, which keeps the name stac-dem-bc.
-                   The bucket is IaC-managed in rtj and out of scope.
+                   The bucket is IaC-managed elsewhere and out of scope.
   collection.json  Its own edit is collection_patch.py --check/--path. Item ids
                    and hrefs are unchanged, so every link in it stays valid.
   anything else    No pystac round-trip: json.load -> edit -> json.dump. pystac

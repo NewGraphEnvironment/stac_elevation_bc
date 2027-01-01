@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 # Path Configuration
 # =============================================================================
 
-# The BUCKET, which keeps its name. It is IaC-managed in rtj and renaming it is
+# The BUCKET, which keeps its name. It is IaC-managed elsewhere and renaming it is
 # a separate and larger decision from renaming the collection (#34) -- so every
 # `stac-dem-bc` that survives in this repo should be one of these, and a test
 # asserts exactly that.

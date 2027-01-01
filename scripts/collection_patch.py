@@ -84,7 +84,7 @@ VERSION_EXT = "https://stac-extensions.github.io/version/v1.2.0/schema.json"
 # v1.0.0, when every item gained a `dsm` asset, and the name described one of
 # two products -- less still as further products land here (#35).
 #
-# NOT the bucket. `s3://stac-dem-bc` keeps its name: it is IaC-managed in rtj,
+# NOT the bucket. `s3://stac-dem-bc` keeps its name: it is IaC-managed elsewhere,
 # renaming it is a separate and larger decision, and it appears in every asset
 # href and item link. The two used to be one fact spelled twice; they are now
 # genuinely two, which is why stacs.toml declares them separately rather than

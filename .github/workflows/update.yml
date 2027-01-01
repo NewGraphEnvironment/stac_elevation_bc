@@ -3,8 +3,8 @@ name: Monthly incremental update
 # Detect new DEM GeoTIFFs on the BC objectstore, build STAC items for them,
 # sync to s3://stac-dem-bc, and commit refreshed data/ caches back to main.
 # Modeled on water-temp-bc's snapshot.yml: monthly cron on a GitHub-hosted
-# runner, AWS auth via OIDC against role_gha_stac_dem_bc (provisioned by
-# NewGraphEnvironment/rtj#184, trust scoped to main).
+# runner, AWS auth via OIDC against role_gha_stac_dem_bc (provisioned
+# outside this repo, trust scoped to main).
 #
 # detect step exit contract: 0 = no changes (skip rest, succeed),
 # 1 = changes detected (continue), 2 = error (fail). A deletions-only month
