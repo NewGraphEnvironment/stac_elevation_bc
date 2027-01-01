@@ -1,0 +1,18 @@
+collection : stac-elevation-bc
+mode       : verify
+asset audit: require=dem forbid=image
+queryables : lidarbc:delivery
+fetching published collection.json ...
+published  : 106694
+fetching 106694 item JSON(s) with 20 workers ...
+fetched    : 106694 of 106694 (0 failed)
+comparing every body with the API ...
+published  : 106694
+registered : 106694
+missing    : 0
+orphaned   : 0
+changed    : 0
+collection : same
+queryables : 0 missing, 0 changed
+receipts   : none declared
+IN SYNC: 106694 published, all registered with the published body, no orphans; 1 declared queryable(s) served as declared

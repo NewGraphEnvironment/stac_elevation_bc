@@ -1,0 +1,24 @@
+collection : stac-elevation-bc
+mode       : drift
+asset audit: require=dem forbid=image
+queryables : lidarbc:delivery
+fetching published collection.json ...
+published  : 106694
+fetching 106694 item JSON(s) with 20 workers ...
+fetched    : 106694 of 106694 (0 failed)
+comparing every body with the API ...
+published  : 106694
+registered : 102460
+missing    : 4234
+orphaned   : 0
+changed    : 0
+collection : same
+queryables : 0 missing, 0 changed
+to register: 4234
+[dryrun] reached https://images.a11s.one and <STACS_HOST>; the write, and the database check before it, did not run
+[dryrun] would upsert 4234 item(s) (collection: same)
+  082-082e-2024-dem-bc_082e031_1_3_1_xli1m_utm11_20240726_20250705
+  082-082e-2024-dem-bc_082e051_4_3_4_xli1m_utm11_20240724_20250706
+  082-082e-2024-dem-bc_082e051_4_4_1_xli1m_utm11_20240726_20250706
+  082-082e-2024-dem-bc_082e051_4_4_2_xli1m_utm11_20240726_20250706
+  082-082e-2024-dem-bc_082e051_4_4_3_xli1m_utm11_20240724_20250706

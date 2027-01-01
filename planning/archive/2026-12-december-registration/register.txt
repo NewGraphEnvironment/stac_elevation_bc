@@ -1,0 +1,33 @@
+unknown PostgreSQL timezone: 'Canada/Pacific'; will use UTC
+collection : stac-elevation-bc
+mode       : drift
+asset audit: require=dem forbid=image
+queryables : lidarbc:delivery
+fetching published collection.json ...
+published  : 106694
+fetching 106694 item JSON(s) with 20 workers ...
+fetched    : 106694 of 106694 (0 failed)
+comparing every body with the API ...
+published  : 106694
+registered : 102460
+missing    : 4234
+orphaned   : 0
+changed    : 0
+collection : same
+queryables : 0 missing, 0 changed
+to register: 4234
+audit      : 4234 item(s) against stac-elevation-bc (require=dem forbid=image)
+collections: 1
+payload : 16615390 bytes
+target  : stac db on <STACS_HOST>
+loaded   : 1 collections
+reached  : stac
+items   : 4234
+payload : 11260778 bytes
+target  : stac db on <STACS_HOST>
+loaded   : 4234 items
+reached  : stac
+verifying by set equality and content ...
+OK: the collection is served with the published body
+OK: all 4234 registered id(s) are served with the body sent
+DONE: 4234 item(s) registered to stac-elevation-bc
