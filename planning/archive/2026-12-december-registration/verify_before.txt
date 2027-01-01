@@ -1,0 +1,23 @@
+DRIFT: 4234 published item(s) are not registered
+  082-082e-2024-dem-bc_082e031_1_3_1_xli1m_utm11_20240726_20250705
+  082-082e-2024-dem-bc_082e051_4_3_4_xli1m_utm11_20240724_20250706
+  082-082e-2024-dem-bc_082e051_4_4_1_xli1m_utm11_20240726_20250706
+  082-082e-2024-dem-bc_082e051_4_4_2_xli1m_utm11_20240726_20250706
+  082-082e-2024-dem-bc_082e051_4_4_3_xli1m_utm11_20240724_20250706
+collection : stac-elevation-bc
+mode       : verify
+asset audit: require=dem forbid=image
+queryables : lidarbc:delivery
+fetching published collection.json ...
+published  : 106694
+fetching 106694 item JSON(s) with 20 workers ...
+fetched    : 106694 of 106694 (0 failed)
+comparing every body with the API ...
+published  : 106694
+registered : 102460
+missing    : 4234
+orphaned   : 0
+changed    : 0
+collection : same
+queryables : 0 missing, 0 changed
+receipts   : none declared
